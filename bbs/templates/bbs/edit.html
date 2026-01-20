@@ -1,0 +1,11 @@
+{% extends ./base.html %}
+{% load django_bootstrap5 %}
+{% blockcontent %}
+<h1>{{message}}</h1>
+<form action='{% url "bbs:update" article.id %}' method="post" class="form">
+    {% csrf_token %}
+    {% bootstrap_form articleForm layout="horizontal" %}
+    <button type="submit" class="btn btn-outline-primary">保存</button>
+    <a href="{% url 'bbs:detail' article.id %}" class="btn btn-outline-secondary">戻る</a>
+</form>
+{% endblock %}

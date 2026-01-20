@@ -1,0 +1,12 @@
+{% extends './base.html' %} 
+{% block content %}
+    <h1>Hello Django</h1>
+    <p>{{message}}</p>
+    <p>著者:{{article.user_name}}</p>
+    <p>{{article}}</p>
+    <p>
+    <a href='{% url "bbs:index" %}' class="btn btn-outline-primary">一覧に戻る</a>
+    </p>
+    <p><a href="{% url 'bbs:delete' article.id %}" class="btn btn-outline-danger">削除</a></p>
+
+{% endblock %}
